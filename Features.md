@@ -7,6 +7,12 @@
 - Crawl bằng **Katana** (xuất JSON, sitemap XML, WAF baseline, rule ModSecurity) và web scan **Nuclei** + **kiểm thiếu security header** native (HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy). Bắt buộc xác minh quyền sở hữu domain.
 - **Tính trung thực**: tool thiếu/không chạy được → báo **"bỏ qua"**, không im lặng trả "0 lỗi".
 
+## Knowledge Base (tri thức lỗ hổng)
+- DB lỗ hổng nguồn mở (**OSV + EPSS + CISA KEV**) build hằng ngày qua CI, phân phối kiểu **Trivy DB**: máy đã cài tự tải snapshot ký `sha256`, verify và hoán đổi nguyên khối; hỗ trợ **import offline/air-gap**.
+- **Làm giàu** finding: fix version, CWE, CVSS, tham chiếu.
+- **Tự nâng ưu tiên**: trong CISA KEV → tối thiểu HIGH (ransomware → CRITICAL); EPSS ≥ 0.5 → tối thiểu HIGH. Badge 🔥 KEV / 💀 Ransomware / EPSS % trên UI và báo cáo.
+- Local-first: chỉ tải dữ liệu công khai về, không gửi dữ liệu máy bạn đi. Chi tiết: [[Knowledge Base|Knowledge-Base]].
+
 ## Quản lý lỗ hổng kiểu Checkmarx
 - **Triage states**: To Verify / Confirmed / Urgent / Proposed Not Exploitable / Not Exploitable / Accepted / Fixed.
 - **Kế thừa triage qua scan**: finding đã triage không phải đánh lại.

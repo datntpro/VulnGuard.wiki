@@ -12,6 +12,7 @@
 
 **Quét**
 - [[Scanning and Triage|Scanning-and-Triage]]
+- [[Knowledge Base|Knowledge-Base]]
 - [[Web Scanning|Web-Scanning]]
 - [[Pentest Agent|Pentest-Agent]]
 - [[Assets and Connectors|Assets-and-Connectors]]

@@ -63,6 +63,15 @@ Bật/tắt từng tool: Settings → Scanner Tools (`PUT /api/settings/scanners
 - Waiver: `POST /api/vulns/{id}/waiver`, `DELETE /api/vulns/{id}/waiver`.
 - AI phân tích lại 1 finding bằng cloud: `POST /api/vulns/{id}/reanalyze`.
 
+## Làm giàu & nâng ưu tiên từ Knowledge Base
+
+Sau khi gộp findings, orchestrator đối chiếu với [[Knowledge Base|Knowledge-Base]] (OSV + EPSS + CISA KEV):
+
+- **Làm giàu**: điền `fixed_version` / `cwe` / `cvss_score` vào ô còn trống của finding SCA (không ghi đè dữ liệu scanner); gắn thêm `epss` và `kev`.
+- **Nâng ưu tiên** (chỉ nâng, không hạ): KEV + ransomware → tối thiểu `CRITICAL`; CISA KEV → tối thiểu `HIGH`; EPSS ≥ 0.5 → tối thiểu `HIGH`. Lưu `severity_original` + `priority_reason` để kiểm toán.
+
+Giao diện hiển thị badge **🔥 KEV**, **💀 Ransomware**, **EPSS %** cạnh severity (bảng vuln, modal, báo cáo HTML); finding được nâng có mũi tên **↑** kèm lý do. Hoạt động cả khi KB chưa có (bỏ qua, không lỗi).
+
 ## Cổng approve deploy
 
 - `GET /api/projects/{project_id}/approve-check?scan_id=...` trả `APPROVED` hoặc `BLOCKED` theo số finding còn mở có severity ≥ `BLOCK_SEVERITY_THRESHOLD` (mặc định `HIGH`).
